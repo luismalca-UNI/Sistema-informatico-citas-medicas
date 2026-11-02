@@ -1,3 +1,4 @@
+
 # Compiled class file
 *.class
 
@@ -10,7 +11,7 @@
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
-# Package Files #
+# Package Files
 *.jar
 *.war
 *.nar
@@ -19,6 +20,26 @@
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# Virtual machine crash logs
 hs_err_pid*
 replay_pid*
+
+# Archivos y carpetas generados
+/target/
+/build/
+/out/
+
+# Archivos del entorno de desarrollo
+.idea/
+*.iml
+
+# Credenciales y configuraciones locales
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Archivos locales de SQL Server
+*.bak
+*.mdf
+*.ldf
