@@ -1,19 +1,21 @@
 package edu.uni.clinicacitas.controller;
 
 import edu.uni.clinicacitas.dao.UsuarioDAO;
+import edu.uni.clinicacitas.model.Sesion;
 import edu.uni.clinicacitas.model.Usuario;
+import edu.uni.clinicacitas.util.Navegador;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import java.sql.SQLException;
 
+import java.io.IOException;
+import java.sql.SQLException;
 public class LoginController {
     @FXML private TextField txtUsuario;
     @FXML private PasswordField txtClave;
     @FXML private Label lblMensaje;
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
-
     @FXML
     private void onIngresar() {
         String usuario = txtUsuario.getText().trim();
@@ -27,12 +29,16 @@ public class LoginController {
             if (u == null) {
                 lblMensaje.setText("Usuario o contraseña incorrectos.");
             } else {
-                lblMensaje.setStyle("-fx-text-fill: #1e8449;");
-                lblMensaje.setText("Bienvenido, " + u.getNombreUsuario() + " (" + u.getRol() + ")");
+                Sesion.setUsuario(u);
+                Navegador.abrir(txtUsuario, "busqueda-view.fxml",
+                        "Sistema de Citas Médicas - Búsqueda de horarios",
+                        820, 520);
             }
         } catch (SQLException e) {
-            lblMensaje.setStyle("-fx-text-fill: #c0392b;");
             lblMensaje.setText("No se pudo conectar con la base de datos.");
+            e.printStackTrace();
+        } catch (IOException e) {
+            lblMensaje.setText("No se pudo abrir la siguiente pantalla.");
             e.printStackTrace();
         }
     }

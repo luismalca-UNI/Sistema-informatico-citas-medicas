@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox spacing="12" prefWidth="820" prefHeight="520"
+      style="-fx-background-color: #f4f6f8;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.uni.clinicacitas.controller.BusquedaController">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+    <Label text="Búsqueda de médicos y horarios disponibles"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill:
+#1f3a5f;"/>
+    <Label fx:id="lblUsuario" style="-fx-text-fill: #555;"/>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Especialidad:"/>
+        <ComboBox fx:id="cmbEspecialidad" promptText="Seleccione"
+                  prefWidth="200"/>
+        <Label text="Fecha:"/>
+        <DatePicker fx:id="dpFecha"/>
+        <Button text="Buscar" onAction="#onBuscar"
+                style="-fx-background-color: #1f3a5f; -fx-text-fill: white; -
+fx-font-weight: bold;"/>
+    </HBox>
+    <TableView fx:id="tblHorarios" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colMedico" text="Médico" prefWidth="220"/>
+            <TableColumn fx:id="colEspecialidad" text="Especialidad"
+                         prefWidth="170"/>
+            <TableColumn fx:id="colFecha" text="Fecha" prefWidth="120"/>
+            <TableColumn fx:id="colInicio" text="Hora inicio"
+                         prefWidth="120"/>
+            <TableColumn fx:id="colFin" text="Hora fin" prefWidth="120"/>
+        </columns>
+    </TableView>
+    <Label fx:id="lblMensaje" wrapText="true" style="-fx-text-fill:
+#c0392b;"/>
+</VBox>
