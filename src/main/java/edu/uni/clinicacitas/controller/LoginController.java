@@ -8,31 +8,43 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-
 import java.io.IOException;
 import java.sql.SQLException;
+
 public class LoginController {
+
     @FXML private TextField txtUsuario;
     @FXML private PasswordField txtClave;
     @FXML private Label lblMensaje;
+
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
+
     @FXML
     private void onIngresar() {
         String usuario = txtUsuario.getText().trim();
         String clave = txtClave.getText();
+
         if (usuario.isEmpty() || clave.isEmpty()) {
             lblMensaje.setText("Ingrese su usuario y contraseña.");
             return;
         }
+
         try {
             Usuario u = usuarioDAO.autenticar(usuario, clave);
             if (u == null) {
                 lblMensaje.setText("Usuario o contraseña incorrectos.");
-            } else {
-                Sesion.setUsuario(u);
+                return;
+            }
+
+            Sesion.setUsuario(u);
+
+            if ("Paciente".equals(u.getRol())) {
                 Navegador.abrir(txtUsuario, "busqueda-view.fxml",
                         "Sistema de Citas Médicas - Búsqueda de horarios",
                         820, 520);
+            } else {
+                Navegador.abrir(txtUsuario, "panel-view.fxml",
+                        "Sistema de Citas Médicas - Panel", 520, 320);
             }
         } catch (SQLException e) {
             lblMensaje.setText("No se pudo conectar con la base de datos.");

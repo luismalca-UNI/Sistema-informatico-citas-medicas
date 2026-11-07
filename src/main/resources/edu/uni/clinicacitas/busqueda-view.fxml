@@ -16,6 +16,8 @@
 
     <Label fx:id="lblUsuario" style="-fx-text-fill: #555;"/>
 
+    <Button text="Cerrar sesión" onAction="#onCerrarSesion"/>
+
     <HBox spacing="12" alignment="CENTER_LEFT">
         <Label text="Especialidad:"/>
         <ComboBox fx:id="cmbEspecialidad" promptText="Seleccione"
