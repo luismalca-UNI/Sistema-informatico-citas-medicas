@@ -12,6 +12,9 @@ import javafx.scene.control.*;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
+import edu.uni.clinicacitas.util.Navegador;
+import java.io.IOException;
+
 public class BusquedaController {
     @FXML private Label lblUsuario;
     @FXML private ComboBox<Especialidad> cmbEspecialidad;
@@ -71,6 +74,23 @@ public class BusquedaController {
 : horarios.size() + " horario(s) disponible(s).");
         } catch (SQLException e) {
             lblMensaje.setText("No se pudo consultar la base de datos.");
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void onAgendar() {
+        HorarioDisponible seleccionado =
+                tblHorarios.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            lblMensaje.setText("Seleccione un horario de la tabla.");
+            return;
+        }
+        try {
+            AgendarController destino = Navegador.abrir(tblHorarios, "agendar-view.fxml", "Sistema de Citas Médicas - Agendar cita", 520, 470);
+            destino.setHorario(seleccionado);
+        } catch (IOException e) {
+            lblMensaje.setText("No se pudo abrir la pantalla de agendamiento.");
             e.printStackTrace();
         }
     }
