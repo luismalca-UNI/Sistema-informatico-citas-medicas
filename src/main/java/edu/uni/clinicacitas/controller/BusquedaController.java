@@ -120,4 +120,15 @@ public class BusquedaController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    private void onMisCitas() {
+        try {
+            Navegador.abrir(tblHorarios, "mis-citas-view.fxml",
+                    "Sistema de Citas Médicas - Mis citas", 900, 520);
+        } catch (IOException e) {
+            lblMensaje.setText("No se pudo abrir la pantalla de citas.");
+            e.printStackTrace();
+        }
+    }
 }
