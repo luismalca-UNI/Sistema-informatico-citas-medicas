@@ -4,12 +4,12 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="8" prefWidth="900" prefHeight="520"
+<VBox spacing="6" prefWidth="900" prefHeight="760"
       style="-fx-background-color: #f4f6f8;"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="edu.uni.clinicacitas.controller.HistoriaController">
     <padding>
-        <Insets top="20" right="24" bottom="20" left="24"/>
+        <Insets top="18" right="24" bottom="18" left="24"/>
     </padding>
 
     <Label text="Historia clínica del paciente"
@@ -26,7 +26,7 @@
     <TextArea fx:id="txtAntecedentes" editable="false" wrapText="true" prefRowCount="2"/>
 
     <Label text="Atenciones registradas:" style="-fx-font-weight: bold;"/>
-    <TableView fx:id="tblAtenciones" VBox.vgrow="ALWAYS">
+    <TableView fx:id="tblAtenciones" prefHeight="140">
         <columns>
             <TableColumn fx:id="colFecha" text="Fecha de la cita" prefWidth="110"/>
             <TableColumn fx:id="colDiagnostico" text="Diagnóstico" prefWidth="250"/>
@@ -35,7 +35,17 @@
         </columns>
     </TableView>
 
+    <Label text="Atención de esta cita" style="-fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+    <Label text="Diagnóstico (obligatorio):"/>
+    <TextArea fx:id="txtDiagnostico" prefRowCount="2" wrapText="true"/>
+    <Label text="Tratamiento:"/>
+    <TextArea fx:id="txtTratamiento" prefRowCount="2" wrapText="true"/>
+    <Label text="Observaciones:"/>
+    <TextArea fx:id="txtObservaciones" prefRowCount="2" wrapText="true"/>
+
     <HBox spacing="12">
+        <Button fx:id="btnGuardar" text="Guardar atención" onAction="#onGuardar"
+                style="-fx-background-color: #1e8449; -fx-text-fill: white; -fx-font-weight: bold;"/>
         <Button text="Volver a la agenda" onAction="#onVolver"/>
     </HBox>
 

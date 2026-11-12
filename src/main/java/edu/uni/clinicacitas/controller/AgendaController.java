@@ -76,7 +76,7 @@ public class AgendaController {
         }
         try {
             HistoriaController destino = Navegador.abrir(tblAgenda, "historia-view.fxml",
-                    "Sistema de Citas Médicas - Historia clínica", 900, 520);
+                    "Sistema de Citas Médicas - Historia clínica", 900, 760);
             destino.cargar(sel.getIdCita());
         } catch (IOException e) {
             mostrar("No se pudo abrir la historia clínica.", false);
