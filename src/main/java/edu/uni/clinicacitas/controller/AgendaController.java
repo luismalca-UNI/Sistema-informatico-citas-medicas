@@ -74,8 +74,14 @@ public class AgendaController {
             mostrar("Seleccione una cita de la tabla.", false);
             return;
         }
-        // TODO (Fase 3): abrir la historia clínica de la cita seleccionada
-        mostrar("La historia clínica se habilita en la siguiente fase.", false);
+        try {
+            HistoriaController destino = Navegador.abrir(tblAgenda, "historia-view.fxml",
+                    "Sistema de Citas Médicas - Historia clínica", 900, 520);
+            destino.cargar(sel.getIdCita());
+        } catch (IOException e) {
+            mostrar("No se pudo abrir la historia clínica.", false);
+            e.printStackTrace();
+        }
     }
 
     @FXML
