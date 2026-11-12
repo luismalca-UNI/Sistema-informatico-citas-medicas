@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+
 import java.io.IOException;
 import java.sql.SQLException;
 
@@ -35,13 +36,14 @@ public class LoginController {
                 lblMensaje.setText("Usuario o contraseña incorrectos.");
                 return;
             }
-
             Sesion.setUsuario(u);
 
             if ("Paciente".equals(u.getRol())) {
                 Navegador.abrir(txtUsuario, "busqueda-view.fxml",
-                        "Sistema de Citas Médicas - Búsqueda de horarios",
-                        820, 520);
+                        "Sistema de Citas Médicas - Búsqueda de horarios", 820, 520);
+            } else if ("Médico".equals(u.getRol())) {
+                Navegador.abrir(txtUsuario, "agenda-view.fxml",
+                        "Sistema de Citas Médicas - Agenda diaria", 900, 520);
             } else {
                 Navegador.abrir(txtUsuario, "panel-view.fxml",
                         "Sistema de Citas Médicas - Panel", 520, 320);
