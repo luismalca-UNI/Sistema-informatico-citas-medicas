@@ -15,11 +15,12 @@ public class HorarioDAO {
                     + "e.Nombre AS Especialidad, h.Fecha, h.HoraInicio, h.HoraFin "
                     + "FROM dbo.Horario h "
                     + "JOIN dbo.Medico m ON m.IdMedico = h.IdMedico "
+                    + "JOIN dbo.Usuario u ON u.IdUsuario = m.IdUsuario "
                     + "JOIN dbo.Especialidad e ON e.IdEspecialidad = m.IdEspecialidad "
-                    + "WHERE e.IdEspecialidad = ? AND h.Fecha = ? "
+                    + "WHERE e.IdEspecialidad = ? AND h.Fecha = ? AND u.Activo = 1 "
                     + "AND NOT EXISTS (SELECT 1 FROM dbo.Cita c "
-                    + " WHERE c.IdHorario = h.IdHorario AND c.Estado <> 'Cancelada') "
-        + "ORDER BY h.HoraInicio";
+                    + "                WHERE c.IdHorario = h.IdHorario AND c.Estado <> 'Cancelada') "
+                    + "ORDER BY h.HoraInicio";
     public List<HorarioDisponible> buscarDisponibles(int idEspecialidad,
                                                      LocalDate fecha)
             throws SQLException {

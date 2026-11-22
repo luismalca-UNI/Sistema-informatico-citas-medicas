@@ -25,6 +25,11 @@ public class AdminController {
     }
 
     @FXML
+    private void onMedicos() {
+        abrir("medicos-admin-view.fxml", "Sistema de Citas Médicas - Médicos", 900, 700);
+    }
+
+    @FXML
     private void onCerrarSesion() {
         Sesion.cerrar();
         abrir("login-view.fxml", "Sistema de Citas Médicas - Inicio de sesión", 400, 420);
