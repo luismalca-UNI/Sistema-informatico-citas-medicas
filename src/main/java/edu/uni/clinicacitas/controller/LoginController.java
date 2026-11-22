@@ -44,6 +44,9 @@ public class LoginController {
             } else if ("Médico".equals(u.getRol())) {
                 Navegador.abrir(txtUsuario, "agenda-view.fxml",
                         "Sistema de Citas Médicas - Agenda diaria", 900, 520);
+            } else if ("Administrador".equals(u.getRol())) {
+                Navegador.abrir(txtUsuario, "admin-view.fxml",
+                        "Sistema de Citas Médicas - Administración", 520, 360);
             } else {
                 Navegador.abrir(txtUsuario, "panel-view.fxml",
                         "Sistema de Citas Médicas - Panel", 520, 320);

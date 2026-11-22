@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="14" prefWidth="520" prefHeight="360"
+      style="-fx-background-color: #f4f6f8;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.uni.clinicacitas.controller.AdminController">
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <Label text="Panel de administración"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+    <Label fx:id="lblBienvenida" style="-fx-text-fill: #555;"/>
+
+    <Button text="Gestionar pacientes" onAction="#onPacientes" maxWidth="280"
+            style="-fx-background-color: #1f3a5f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+    <Button text="Cerrar sesión" onAction="#onCerrarSesion" maxWidth="280"/>
+
+    <Label fx:id="lblMensaje" wrapText="true" style="-fx-text-fill: #c0392b;"/>
+</VBox>
