@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" prefWidth="780" prefHeight="640"
+      style="-fx-background-color: #f4f6f8;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.uni.clinicacitas.controller.HorariosAdminController">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <Label text="Configuración de horarios de atención"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Médico:"/>
+        <ComboBox fx:id="cmbMedico" promptText="Seleccione" prefWidth="300"/>
+        <Label text="Fecha:"/>
+        <DatePicker fx:id="dpFecha"/>
+        <Button text="Consultar" onAction="#onConsultar"
+                style="-fx-background-color: #1f3a5f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <TableView fx:id="tblHorarios" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colInicio" text="Inicio" prefWidth="140"/>
+            <TableColumn fx:id="colFin" text="Fin" prefWidth="140"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="140"/>
+        </columns>
+    </TableView>
+
+    <Button text="Eliminar turno seleccionado" onAction="#onEliminar"
+            style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+    <Separator/>
+
+    <Label text="Publicar turnos para el médico y la fecha elegidos arriba"
+           style="-fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Desde:"/>
+        <ComboBox fx:id="cmbInicio" prefWidth="90"/>
+        <Label text="Hasta:"/>
+        <ComboBox fx:id="cmbFin" prefWidth="90"/>
+        <Label text="Duración (min):"/>
+        <ComboBox fx:id="cmbDuracion" prefWidth="80"/>
+        <Button text="Publicar turnos" onAction="#onPublicar"
+                style="-fx-background-color: #1e8449; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <Button text="Volver al menú" onAction="#onVolver"/>
+
+    <Label fx:id="lblMensaje" wrapText="true"/>
+</VBox>

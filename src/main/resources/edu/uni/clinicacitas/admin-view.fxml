@@ -22,6 +22,9 @@
     <Button text="Gestionar médicos" onAction="#onMedicos" maxWidth="280"
             style="-fx-background-color: #1f3a5f; -fx-text-fill: white; -fx-font-weight: bold;"/>
 
+    <Button text="Configurar horarios" onAction="#onHorarios" maxWidth="280"
+            style="-fx-background-color: #1f3a5f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
     <Button text="Cerrar sesión" onAction="#onCerrarSesion" maxWidth="280"/>
 
     <Label fx:id="lblMensaje" wrapText="true" style="-fx-text-fill: #c0392b;"/>
