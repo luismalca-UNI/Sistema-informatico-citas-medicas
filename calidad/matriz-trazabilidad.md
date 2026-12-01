@@ -12,10 +12,11 @@
 | HU-06 | Médico consulta historia clínica del paciente en curso | `HistoriaDAO.obtenerPorCita()` | Cumple | Verifica a nivel de consulta que el médico sea dueño de la cita, no solo por pantalla |
 | HU-07 | Médico actualiza diagnóstico y tratamiento | `AtencionDAO.guardar()` | Cumple | Igual verificación de dueño de la cita; usa transacción; rechaza citas canceladas |
 | HU-08 | Administrador da de alta/baja pacientes y médicos | `PacienteDAO`, `MedicoDAO` | Cumple | Transacciones, valida duplicados (usuario/DNI/CMP), cancela citas futuras al dar de baja |
-| HU-09 | Administrador configura horarios de atención | `HorarioAdminDAO.publicar()` | No cumple | Falla con SQLServerException al publicar (ver CP-03 en casos-de-prueba.md): incompatibilidad time/datetime en la consulta de cruce. Además no verifica que idMedico corresponda al usuario en sesión || RNF-01 | Usabilidad: mensajes claros ante errores | `LoginController.onIngresar()` | Cumple (login) | Valida campos vacíos, mensajes diferenciados por tipo de error. Falta verificar el controller de agendamiento para confirmar mensajes ante HORARIO_OCUPADO / PACIENTE_CON_CRUCE |
+| HU-09 | Administrador configura horarios de atención | `HorarioAdminDAO.publicar()` | No cumple | Falla con SQLServerException al publicar (ver CP-03 en casos-de-prueba.md): incompatibilidad time/datetime en la consulta de cruce. Además no verifica que idMedico corresponda al usuario en sesión |
+| RNF-01 | Usabilidad: mensajes claros ante errores | `LoginController.onIngresar()` | Cumple (login) | Valida campos vacíos, mensajes diferenciados por tipo de error. Falta verificar el controller de agendamiento para confirmar mensajes ante HORARIO_OCUPADO / PACIENTE_CON_CRUCE |
 | RNF-02 | Rendimiento: respuesta ≤3s en consulta/registro | Búsqueda de horarios (prueba manual) | Cumple | Medido ~0.95s en búsqueda por especialidad/fecha |
 | RNF-04 | Seguridad: credenciales fuera del código, PreparedStatement, acceso por rol | Todo el proyecto | Cumple parcialmente | PreparedStatement y credenciales por entorno: cumplen. Fallas encontradas: SHA-256 sin sal, sin límite de intentos de login, HorarioAdminDAO.publicar() no verifica que idMedico sea el usuario en sesión |
 | RNF-05 | Mantenibilidad: arquitectura MVC en capas separadas | Estructura de paquetes (`model`, `controller`, `dao`, `util`, vistas en `resources`) | Cumple | Separación clara de capas, confirmada en el árbol del proyecto |
 | RNF-06 | Portabilidad: ejecutable en equipos con JDK 21 | Configuración Maven/JavaFX, `pom.xml` | Cumple | Corrida localmente con JDK 21, igual que pide el Word |
 
-
+    
