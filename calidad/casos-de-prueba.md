@@ -7,6 +7,8 @@
 | CP-03 | Transacción | Publicar turnos de horario (admin) | 1. Login admin. 2. Elegir médico, fecha futura (1/12/2026), 08:00-12:00, duración 30. 3. Pulsar "Publicar turnos" | Se crean los turnos y aparecen en la tabla | Lanzó SQLServerException: "The data types time and datetime are incompatible in the less than operator." No se publicó ningún turno | **No pasó** |
 | CP-04 | Transacción | Agendar cita médica (flujo completo) | 1. Login paciente1. 2. Buscar Cardiología, 1/12/2026. 3. Seleccionar horario de Lucía Ríos Vega 09:00-09:30. 4. Pulsar "Agendar cita seleccionada". 5. Escribir motivo. 6. Pulsar "Confirmar cita" | Mensaje de éxito y cita queda registrada en la base | Mostró "Cita registrada correctamente" | Pasó |
 | CP-05 | Validación | Horario ya reservado no vuelve a aparecer disponible | 1. Buscar nuevamente Cardiología, 1/12/2026, después de agendar CP-04 | La tabla no debe mostrar el horario ya tomado | Mostró "No hay horarios disponibles para los criterios elegidos." | Pasó |
+| CP-06 | Transacción | Cancelar una cita programada | 1. Login paciente1. 2. "Mis citas". 3. Seleccionar cita con Lucía Ríos Vega. 4. Pulsar "Cancelar cita seleccionada" | La cita cambia a estado Cancelada | Estado pasó a "Cancelada" | Pasó |
+| CP-07 | Validación | Intentar cancelar una cita ya cancelada | 1. Con la misma cita ya en estado Cancelada, seleccionarla de nuevo. 2. Pulsar "Cancelar cita seleccionada" | Mensaje de error, no debe permitir cancelar dos veces | Mostró "Solo se pueden cancelar citas en estado Programada." | Pasó |
 
 
 
