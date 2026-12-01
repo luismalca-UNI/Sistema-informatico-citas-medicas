@@ -9,6 +9,8 @@
 | CP-05 | Validación | Horario ya reservado no vuelve a aparecer disponible | 1. Buscar nuevamente Cardiología, 1/12/2026, después de agendar CP-04 | La tabla no debe mostrar el horario ya tomado | Mostró "No hay horarios disponibles para los criterios elegidos." | Pasó |
 | CP-06 | Transacción | Cancelar una cita programada | 1. Login paciente1. 2. "Mis citas". 3. Seleccionar cita con Lucía Ríos Vega. 4. Pulsar "Cancelar cita seleccionada" | La cita cambia a estado Cancelada | Estado pasó a "Cancelada" | Pasó |
 | CP-07 | Validación | Intentar cancelar una cita ya cancelada | 1. Con la misma cita ya en estado Cancelada, seleccionarla de nuevo. 2. Pulsar "Cancelar cita seleccionada" | Mensaje de error, no debe permitir cancelar dos veces | Mostró "Solo se pueden cancelar citas en estado Programada." | Pasó |
+| CP-08 | Validación / Seguridad | Un médico no ve citas de otro médico en su agenda | 1. Login dr.soto. 2. Consultar agenda del 1/12/2026 (fecha con cita de Lucía Ríos Vega, otro médico) | No debe listar la cita de otro médico | Mostró "No tiene citas para el 2026-12-01.", tabla vacía | Pasó |
+| CP-09 | Seguridad | Pulsar "Ver historia clínica" sin ninguna cita seleccionada | 1. Con la tabla de agenda vacía, pulsar "Ver historia clínica" sin seleccionar fila | No debe mostrar datos ni fallar | No mostró historia clínica, no hubo error ni cierre de la app | Pasó |
 
 
 
