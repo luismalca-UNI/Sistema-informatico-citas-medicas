@@ -5,6 +5,11 @@
 | CP-01 | Funcional | Login con credenciales correctas (rol Paciente) | 1. Ingresar usuario "paciente1" y contraseña correcta. 2. Pulsar Ingresar | Abre la pantalla correspondiente al rol (Búsqueda de horarios) | Abrió "Búsqueda de médicos y horarios disponibles" mostrando "Usuario: paciente1 (Paciente)" | Pasó |
 | CP-02 | Validación | Login con contraseña incorrecta | 1. Usuario "paciente1", contraseña "1234" (incorrecta). 2. Pulsar Ingresar | Mensaje de error, no abre ninguna pantalla nueva | Mostró "Usuario o contraseña incorrectos." | Pasó |
 | CP-03 | Transacción | Publicar turnos de horario (admin) | 1. Login admin. 2. Elegir médico, fecha futura (1/12/2026), 08:00-12:00, duración 30. 3. Pulsar "Publicar turnos" | Se crean los turnos y aparecen en la tabla | Lanzó SQLServerException: "The data types time and datetime are incompatible in the less than operator." No se publicó ningún turno | **No pasó** |
+| CP-04 | Transacción | Agendar cita médica (flujo completo) | 1. Login paciente1. 2. Buscar Cardiología, 1/12/2026. 3. Seleccionar horario de Lucía Ríos Vega 09:00-09:30. 4. Pulsar "Agendar cita seleccionada". 5. Escribir motivo. 6. Pulsar "Confirmar cita" | Mensaje de éxito y cita queda registrada en la base | Mostró "Cita registrada correctamente" | Pasó |
+| CP-05 | Validación | Horario ya reservado no vuelve a aparecer disponible | 1. Buscar nuevamente Cardiología, 1/12/2026, después de agendar CP-04 | La tabla no debe mostrar el horario ya tomado | Mostró "No hay horarios disponibles para los criterios elegidos." | Pasó |
+
+
+
 
 ## Bug encontrado: CP-03
 
