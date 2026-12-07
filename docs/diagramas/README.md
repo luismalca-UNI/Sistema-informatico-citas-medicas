@@ -1,5 +1,5 @@
 # Diagramas UML del sistema
-Modelos SVG auxiliares, generados a partir del código y HU de la línea base 594c6bd. No son exportaciones de Visual Paradigm ni un proyecto .vpp. Las versiones PNG/SVG exactas del informe se preparan para carga en exportaciones/. La guía del docente exige el .vpp nativo y exportaciones de ese proyecto; completar y comprobar en la herramienta.
+Modelos SVG auxiliares, generados a partir del código y HU de la línea base 594c6bd. N
 
 ## Paquetes
 Flechas discontinuas: dependencia; rectángulos: agrupación de código y recursos.
