@@ -55,3 +55,32 @@ pom.xml                   Maven / Shade / JavaFX
 README.md                 guía principal
 ```
 Línea base del software: 594c6bd (PR #3 fusionado). Los resultados originales de CP-01 a CP-09 se conservan. La rama principal estaba privada al revisar; hacerla pública solo después de comprobar respaldo, capturas, archivos e historial. El archivo .vpp debe ser nativo y verificarse con Visual Paradigm.
+
+## Flujo de trabajo: GitHub Flow
+
+El equipo utilizará GitHub Flow para organizar el desarrollo mediante ramas de trabajo y solicitudes de fusión.
+
+### Ramas
+
+- `main`: rama principal del proyecto.
+- `feature/nombre`: desarrollo de nuevas funcionalidades o tareas.
+- `bugfix/nombre`: corrección de errores.
+
+### Reglas de trabajo
+
+1. Antes de comenzar, actualizar la rama `main`.
+2. Crear una rama independiente para cada tarea.
+3. Realizar commits pequeños y con mensajes descriptivos.
+4. Publicar los cambios en GitHub mediante `push`.
+5. Crear una solicitud de fusión (Pull Request) hacia `main`.
+6. Otro integrante debe revisar y aprobar los cambios antes de integrarlos.
+
+## Integrantes
+
+| Integrante | Rol |
+|---|---|
+| Luis Mario | Product Owner |
+| Gerson | Scrum Master |
+| Jhon | Equipo de Desarrollo |
+| Juan Diego | Equipo de Desarrollo |
+| Alessandro | Equipo de Desarrollo |

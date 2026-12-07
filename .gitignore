@@ -59,3 +59,15 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Credenciales y configuraciones locales (PR #1)
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# SQL Server: ignorar copias locales salvo el backup académico designado
+*.bak
+*.mdf
+*.ldf
+!/db-backup/ClinicaCitasDB.bak
