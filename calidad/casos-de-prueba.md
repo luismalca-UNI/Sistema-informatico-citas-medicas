@@ -23,4 +23,10 @@
 
 **Corrección sugerida:** agregar `sendTimeAsDatetime=false` a la URL JDBC en `ConexionBD.java` (variable `DB_URL`), o usar `ps.setObject(n, valor, java.sql.Types.TIME)` en vez de `setTime()`.
 
+## Regresión de CP-03 (HU-09)
 
+| ID | Requisito | Fecha | Responsable | Ambiente | Procedimiento | Resultado esperado | Resultado obtenido | ¿Pasó? |
+|---|---|---|---|---|---|---|---|---|
+| CP-R01 | HU-09 | 06/12/2026 | Alessandro Chalco | JAR generado en la rama `jar-empaquetado` (commit 19063ea), JDK 21.0.12, Windows, `DB_URL` con `sendTimeAsDatetime=false` | Ingresar como admin, elegir médico, fecha 15/12/2026, 08:00 a 12:00, duración 30 min, pulsar "Publicar turnos" | 8 turnos creados, sin excepción | Mostró "Se publicaron 8 turno(s)." y la tabla listó 8 turnos libres de 08:00 a 12:00 | Pasó |
+
+**Nota:** esta ejecución no cambia el resultado histórico de CP-03 (ejecución anterior: No pasó). Confirma que la causa era la URL JDBC. El parámetro vive en la configuración de cada PC, no en el repositorio.
