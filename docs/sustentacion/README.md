@@ -1,0 +1,3 @@
+# Documento de sustentación
+La guía del docente exige Word y PDF en /docs, con nombre GrupoN_ApellidosIntegrantes_ProyectoSoftware, donde N es el número real del grupo. El documento consolidado contiene carátula, índices, objetivo, descripción, necesidad, metodología, fases 8.1–8.7, conclusiones y bibliografía.
+Copias binarias preparadas para carga en esta carpeta: GrupoN_Aguado_Chalco_Malca_Rojas_Urbano_ProyectoSoftware.docx y .pdf. Confirmar número de grupo, códigos restantes, fecha, logo FIEE, evidencias Linear y despliegue antes de la entrega definitiva. No confundir los originales con el informe consolidado. 
