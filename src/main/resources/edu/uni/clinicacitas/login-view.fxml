@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="14" prefWidth="400" prefHeight="420"
+      style="-fx-background-color: #f4f6f8;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.uni.clinicacitas.controller.LoginController">
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <Label text="Sistema de Citas Médicas"
+           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+
+    <Label text="Inicio de sesión" style="-fx-font-size: 14px; -fx-text-fill: #555;"/>
+
+    <TextField fx:id="txtUsuario" promptText="Usuario" maxWidth="280"/>
+
+    <PasswordField fx:id="txtClave" promptText="Contraseña" maxWidth="280"/>
+
+    <Button text="Ingresar" onAction="#onIngresar" maxWidth="280"
+            style="-fx-background-color: #1f3a5f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+    <Label fx:id="lblMensaje" wrapText="true" style="-fx-text-fill: #c0392b;"/>
+</VBox>

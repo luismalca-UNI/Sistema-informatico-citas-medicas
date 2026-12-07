@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" prefWidth="900" prefHeight="520"
+      style="-fx-background-color: #f4f6f8;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.uni.clinicacitas.controller.MisCitasController">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <Label text="Mis citas médicas"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+    <Label fx:id="lblUsuario" style="-fx-text-fill: #555;"/>
+
+    <TableView fx:id="tblCitas" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colMedico" text="Médico" prefWidth="170"/>
+            <TableColumn fx:id="colEspecialidad" text="Especialidad" prefWidth="130"/>
+            <TableColumn fx:id="colFecha" text="Fecha" prefWidth="95"/>
+            <TableColumn fx:id="colInicio" text="Inicio" prefWidth="70"/>
+            <TableColumn fx:id="colFin" text="Fin" prefWidth="70"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="95"/>
+            <TableColumn fx:id="colMotivo" text="Motivo" prefWidth="230"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="12">
+        <Button text="Cancelar cita seleccionada" onAction="#onCancelar"
+                style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Volver a la búsqueda" onAction="#onVolver"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" wrapText="true"/>
+</VBox>

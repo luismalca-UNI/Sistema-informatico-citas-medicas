@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" prefWidth="520" prefHeight="470"
+      style="-fx-background-color: #f4f6f8;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.uni.clinicacitas.controller.AgendarController">
+    <padding>
+        <Insets top="24" right="30" bottom="24" left="30"/>
+    </padding>
+
+    <Label text="Agendar cita médica"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+
+    <GridPane hgap="14" vgap="10">
+        <Label text="Médico:" style="-fx-font-weight: bold;"
+               GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Label fx:id="lblMedico" GridPane.rowIndex="0"
+               GridPane.columnIndex="1"/>
+
+        <Label text="Especialidad:" style="-fx-font-weight: bold;"
+               GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Label fx:id="lblEspecialidad" GridPane.rowIndex="1"
+               GridPane.columnIndex="1"/>
+
+        <Label text="Fecha:" style="-fx-font-weight: bold;"
+               GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <Label fx:id="lblFecha" GridPane.rowIndex="2"
+               GridPane.columnIndex="1"/>
+
+        <Label text="Hora:" style="-fx-font-weight: bold;"
+               GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Label fx:id="lblHora" GridPane.rowIndex="3"
+               GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label text="Motivo de la consulta:" style="-fx-font-weight: bold;"/>
+
+    <TextArea fx:id="txtMotivo" prefRowCount="4" wrapText="true"
+              promptText="Describa brevemente el motivo (máx. 200 caracteres)"/>
+
+    <HBox spacing="12">
+        <Button fx:id="btnConfirmar" text="Confirmar cita"
+                onAction="#onConfirmar"
+                style="-fx-background-color: #1f3a5f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Volver" onAction="#onVolver"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" wrapText="true"/>
+</VBox>

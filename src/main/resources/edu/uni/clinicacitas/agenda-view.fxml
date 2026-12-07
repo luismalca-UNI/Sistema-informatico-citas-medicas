@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12" prefWidth="900" prefHeight="520"
+      style="-fx-background-color: #f4f6f8;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.uni.clinicacitas.controller.AgendaController">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <Label text="Agenda diaria del médico"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+    <Label fx:id="lblMedico" style="-fx-text-fill: #555;"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Fecha:"/>
+        <DatePicker fx:id="dpFecha"/>
+        <Button text="Consultar" onAction="#onConsultar"
+                style="-fx-background-color: #1f3a5f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <TableView fx:id="tblAgenda" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colInicio" text="Inicio" prefWidth="80"/>
+            <TableColumn fx:id="colFin" text="Fin" prefWidth="80"/>
+            <TableColumn fx:id="colPaciente" text="Paciente" prefWidth="220"/>
+            <TableColumn fx:id="colDni" text="DNI" prefWidth="100"/>
+            <TableColumn fx:id="colMotivo" text="Motivo" prefWidth="300"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="12">
+        <Button text="Ver historia clínica" onAction="#onVerHistoria"
+                style="-fx-background-color: #1e8449; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Cerrar sesión" onAction="#onCerrarSesion"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" wrapText="true"/>
+</VBox>

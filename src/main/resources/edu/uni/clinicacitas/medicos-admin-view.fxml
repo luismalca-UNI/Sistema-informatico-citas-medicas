@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" prefWidth="900" prefHeight="700"
+      style="-fx-background-color: #f4f6f8;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.uni.clinicacitas.controller.MedicosController">
+    <padding>
+        <Insets top="20" right="24" bottom="20" left="24"/>
+    </padding>
+
+    <Label text="Gestión de médicos"
+           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+
+    <TableView fx:id="tblMedicos" prefHeight="250">
+        <columns>
+            <TableColumn fx:id="colUsuario" text="Usuario" prefWidth="120"/>
+            <TableColumn fx:id="colCmp" text="CMP" prefWidth="90"/>
+            <TableColumn fx:id="colNombres" text="Nombres" prefWidth="150"/>
+            <TableColumn fx:id="colApellidos" text="Apellidos" prefWidth="170"/>
+            <TableColumn fx:id="colEspecialidad" text="Especialidad" prefWidth="160"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="12">
+        <Button text="Dar de baja" onAction="#onBaja"
+                style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Reactivar" onAction="#onReactivar"/>
+    </HBox>
+
+    <Separator/>
+
+    <Label text="Registrar nuevo médico" style="-fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+    <GridPane hgap="14" vgap="8">
+        <Label text="Usuario:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtUsuario" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Contraseña:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+        <PasswordField fx:id="txtClave" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+        <Label text="CMP:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCmp" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Especialidad:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+        <ComboBox fx:id="cmbEspecialidad" promptText="Seleccione" prefWidth="200"
+                  GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+        <Label text="Nombres:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombres" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Apellidos:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+        <TextField fx:id="txtApellidos" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+    </GridPane>
+
+    <HBox spacing="12">
+        <Button text="Registrar médico" onAction="#onRegistrar"
+                style="-fx-background-color: #1e8449; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Volver al menú" onAction="#onVolver"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" wrapText="true"/>
+</VBox>
