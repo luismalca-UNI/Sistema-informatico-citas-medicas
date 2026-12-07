@@ -18,12 +18,3 @@
 | RNF-04 | Seguridad: credenciales fuera del código, PreparedStatement, acceso por rol | Todo el proyecto | Cumple parcialmente | PreparedStatement y credenciales por entorno: cumplen. Fallas encontradas: SHA-256 sin sal, sin límite de intentos de login, HorarioAdminDAO.publicar() no verifica el rol Administrador (el control de acceso depende solo de la pantalla)|
 | RNF-05 | Mantenibilidad: arquitectura MVC en capas separadas | Estructura de paquetes (`model`, `controller`, `dao`, `util`, vistas en `resources`) | Cumple | Separación clara de capas, confirmada en el árbol del proyecto |
 | RNF-06 | Portabilidad: ejecutable en equipos con JDK 21 | Configuración Maven/JavaFX, `pom.xml` | Cumple | Corrida localmente con JDK 21, igual que pide el Word |
-
-
-## Regresión de CP-03 (HU-09)
-
-| ID | Requisito | Fecha | Responsable | Ambiente | Procedimiento | Resultado esperado | Resultado obtenido | ¿Pasó? |
-|---|---|---|---|---|---|---|---|---|
-| CP-R01 | HU-09 | 06/12/2026 | Alessandro Chalco | JAR generado en la rama `jar-empaquetado` (commit 19063ea), JDK 21.0.12, Windows, `DB_URL` con `sendTimeAsDatetime=false` | Ingresar como admin, elegir médico, fecha 15/12/2026, 08:00 a 12:00, duración 30 min, pulsar "Publicar turnos" | 8 turnos creados, sin excepción | Mostró "Se publicaron 8 turno(s)." y la tabla listó 8 turnos libres de 08:00 a 12:00 | Pasó |
-
-**Nota:** esta ejecución no cambia el resultado histórico de CP-03 (ejecución anterior: No pasó). Confirma que la causa era la URL JDBC. El parámetro vive en la configuración de cada PC, no en el repositorio.
