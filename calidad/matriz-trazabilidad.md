@@ -12,11 +12,17 @@
 | HU-06 | Médico consulta historia clínica del paciente en curso | `HistoriaDAO.obtenerPorCita()` | Cumple | Verifica a nivel de consulta que el médico sea dueño de la cita, no solo por pantalla |
 | HU-07 | Médico actualiza diagnóstico y tratamiento | `AtencionDAO.guardar()` | Cumple | Igual verificación de dueño de la cita; usa transacción; rechaza citas canceladas |
 | HU-08 | Administrador da de alta/baja pacientes y médicos | `PacienteDAO`, `MedicoDAO` | Cumple | Transacciones, valida duplicados (usuario/DNI/CMP), cancela citas futuras al dar de baja |
-| HU-09 | Administrador configura horarios de atención | `HorarioAdminDAO.publicar()` | No cumple | Falla con SQLServerException al publicar (ver CP-03 en casos-de-prueba.md): incompatibilidad time/datetime en la consulta de cruce. Además, el DAO no verifica el rol Administrador ni que el médico esté activo (el control de acceso depende solo de la pantalla). Falta confirmar en el controller que se validen minutos > 0 e inicio < fin|
-| RNF-01 | Usabilidad: mensajes claros ante errores | `LoginController.onIngresar()` | Cumple (login) | Valida campos vacíos, mensajes diferenciados por tipo de error. Falta verificar el controller de agendamiento para confirmar mensajes ante HORARIO_OCUPADO / PACIENTE_CON_CRUCE |
+| HU-09 | Administrador configura horarios de atención | `HorarioAdminDAO.publicar()` | Cumple parcialmente | Falló en la primera ejecución (CP-03) por incompatibilidad time/datetime. Con `sendTimeAsDatetime=false` en `DB_URL` publicó 8 turnos (CP-R01, 06/12/2026); ese parámetro es configuración local y no está en el repositorio. El DAO no verifica el rol Administrador ni que el médico esté activo (el control de acceso depende solo de la pantalla); el controller valida fechas, rango y duración. || RNF-01 | Usabilidad: mensajes claros ante errores | `LoginController.onIngresar()` | Cumple (login) | Valida campos vacíos, mensajes diferenciados por tipo de error. Falta verificar el controller de agendamiento para confirmar mensajes ante HORARIO_OCUPADO / PACIENTE_CON_CRUCE |
 | RNF-02 | Rendimiento: respuesta ≤3s en consulta/registro | Búsqueda de horarios (prueba manual) | Cumple | Medido ~0.95s en búsqueda por especialidad/fecha |
 | RNF-04 | Seguridad: credenciales fuera del código, PreparedStatement, acceso por rol | Todo el proyecto | Cumple parcialmente | PreparedStatement y credenciales por entorno: cumplen. Fallas encontradas: SHA-256 sin sal, sin límite de intentos de login, HorarioAdminDAO.publicar() no verifica el rol Administrador (el control de acceso depende solo de la pantalla)|
 | RNF-05 | Mantenibilidad: arquitectura MVC en capas separadas | Estructura de paquetes (`model`, `controller`, `dao`, `util`, vistas en `resources`) | Cumple | Separación clara de capas, confirmada en el árbol del proyecto |
 | RNF-06 | Portabilidad: ejecutable en equipos con JDK 21 | Configuración Maven/JavaFX, `pom.xml` | Cumple | Corrida localmente con JDK 21, igual que pide el Word |
 
-    
+
+## Regresión de CP-03 (HU-09)
+
+| ID | Requisito | Fecha | Responsable | Ambiente | Procedimiento | Resultado esperado | Resultado obtenido | ¿Pasó? |
+|---|---|---|---|---|---|---|---|---|
+| CP-R01 | HU-09 | 06/12/2026 | Alessandro Chalco | JAR generado en la rama `jar-empaquetado` (commit 19063ea), JDK 21.0.12, Windows, `DB_URL` con `sendTimeAsDatetime=false` | Ingresar como admin, elegir médico, fecha 15/12/2026, 08:00 a 12:00, duración 30 min, pulsar "Publicar turnos" | 8 turnos creados, sin excepción | Mostró "Se publicaron 8 turno(s)." y la tabla listó 8 turnos libres de 08:00 a 12:00 | Pasó |
+
+**Nota:** esta ejecución no cambia el resultado histórico de CP-03 (ejecución anterior: No pasó). Confirma que la causa era la URL JDBC. El parámetro vive en la configuración de cada PC, no en el repositorio.
